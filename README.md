@@ -1,76 +1,39 @@
 AC6502-NOP
-========
+==========
 
-This is a simple ROM for the [AC6502](https://github.com/AC6502/AC6502-ACE) family of computer systems, filled with NOPs (`$EA`) so that it does nothing (NOP = No Operation).
+A ROM for testing a newly built AC6502 computer, one of a family of homebrew 65C02 machines, before its real firmware
+goes in. Every byte is `$EA`, the 65C02's NOP (No Operation), so the CPU does nothing but step through memory.
 
-It is a hardware bring-up aid: with this ROM fitted the CPU free-runs through the whole address space, so the address lines, decode logic and bus can be probed without any firmware behaviour in the way.
+**[Website](https://ac6502.org)** · **[Docs](https://docs.ac6502.org/getting-started/troubleshooting)** · **[Get the ROM](#get-the-rom)**
 
-## Prerequisites
+## What it is for
 
-### Install cc65 Toolchain
+It is a hardware bring-up aid: with this ROM fitted the CPU free-runs through the whole address space, so the address
+lines, decode logic and bus can be probed without any firmware behavior in the way.
 
-The cc65 toolchain provides the assembler and linker needed to build 6502 assembly code.
+When the board checks out, fit the [BIOS](https://github.com/AC6502/AC6502-BIOS), or
+[AC6502-WOZMON](https://github.com/AC6502/AC6502-WOZMON) as a first small step up.
 
-macOS (using Homebrew):
-```bash
-brew install cc65
-```
+## Get the ROM
 
-Linux (Debian/Ubuntu):
-```bash
-sudo apt-get install cc65
-```
+`NOP.bin` in this repository is the image: 32 KB (`$8000–$FFFF`) of `$EA`. Burn it to an AT28C256 EEPROM with a TL866
+programmer and [minipro](https://gitlab.com/DavidGriffith/minipro) (`brew install minipro`):
 
-Other platforms: See [cc65 documentation](https://cc65.github.io/)
-
-### Optional: Install minipro (for EEPROM burning)
-
-Only required if you plan to program an AT28C256 EEPROM chip:
-```bash
-brew install minipro
-```
-
-## Building
-
-Build the ROM image:
-```bash
-make
-```
-
-This generates:
-- `NOP.bin` - 32KB ROM image ($8000-$FFFF) filled with NOP instructions ($EA)
-- `NOP.lst` - Assembly listing file for debugging
-
-## Verification
-
-View the generated binary as hex dump:
-```bash
-make view
-```
-
-You should see a file filled with `ea` bytes (the NOP opcode).
-
-## Programming EEPROM
-
-To burn the ROM to an AT28C256 EEPROM chip using a TL866 programmer:
 ```bash
 make eeprom
 ```
 
-**Note:** This requires a TL866 (or compatible) programmer and the minipro software.
+To build it yourself, install [cc65](https://cc65.github.io/) (`brew install cc65` on macOS, or
+`sudo apt-get install cc65` on Debian and Ubuntu), then:
 
-## Cleaning Build Artifacts
-
-Remove generated files:
 ```bash
-make clean
+make            # NOP.bin, and NOP.lst, the assembly listing
+make view       # a hexdump: every byte should be ea
+make clean      # remove what make built
 ```
 
-## Related
-
-- [AC6502-ACE](https://github.com/AC6502/AC6502-ACE) — the hardware, and the index of the whole family
-- [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS) — the real firmware to fit once the board checks out
-- [AC6502-WOZMON](https://github.com/AC6502/AC6502-WOZMON) — a minimal but usable ROM, the next step up from this one
+AC6502 is a family of five 65C02 computers: see [ac6502.org](https://ac6502.org) and
+[the family in the docs](https://docs.ac6502.org/family/).
 
 ## License
 
