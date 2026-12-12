@@ -4,7 +4,7 @@ AC6502-NOP
 A ROM for testing a newly built AC6502 computer, one of a family of homebrew 65C02 machines, before its real firmware
 goes in. Every byte is `$EA`, the 65C02's NOP (No Operation), so the CPU does nothing but step through memory.
 
-**[Website](https://ac6502.org)** · **[Docs](https://docs.ac6502.org/getting-started/troubleshooting)** · **[Get the ROM](#get-the-rom)**
+**[Website](https://ac6502.org)** · **[Docs](https://docs.ac6502.org/ace/troubleshooting)** · **[Get the ROM](#get-the-rom)**
 
 ## What it is for
 
@@ -32,8 +32,7 @@ make view       # a hexdump: every byte should be ea
 make clean      # remove what make built
 ```
 
-AC6502 is a family of five 65C02 computers: see [ac6502.org](https://ac6502.org) and
-[the family in the docs](https://docs.ac6502.org/family/).
+AC6502 is a family of five 65C02 computers: see [ac6502.org](https://ac6502.org).
 
 ## License
 
